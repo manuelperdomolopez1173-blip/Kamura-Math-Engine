@@ -1,17 +1,15 @@
-# Registro de cambios
+# Changelog
 
-## v0.17.2 — Wilds Edition
+## v0.17.4 — Wilds Edition / Space Navigation
 
-- Identidad visual KAMURA con paleta carbón, bronce, arena y oliva.
-- Pantalla informativa “Acerca de KAMURA”.
-- Acceso directo de variables `x`, `y` y `z` desde el editor mediante el botón libre configurado en esta edición.
-- Icono pixel art para HP Prime G1.
-- Se conserva el motor matemático de la rama 0.16 como base del desarrollo.
+- Changed the shared developed-procedure screen (`PME_SHOW_STEP`) from `OK/ENTER` to `ESPACIO` for both advancing and finishing a procedure.
+- Bound the space-key action locally to `PME_SHOW_STEP` only; ESC continues to exit the procedure.
+- Drains pending key events before waiting, preventing the key used to open a procedure from accidentally advancing its first step.
+- Kept the existing Operation Free preview's space-to-continue behavior local to that preview screen.
+- Preserved the existing Magnamalo pixel-art splash, mathematical modules, and calculation routes.
 
-> Nota: el alcance exacto de cada función debe comprobarse en la calculadora; las pruebas enumeradas en README documentan únicamente las operaciones que se ejecutaron en el dispositivo.
+## Validation status
 
-## Licencia y distribución
-
-- Se incorpora PolyForm Noncommercial License 1.0.0 en `LICENSE`.
-- Se añaden condiciones específicas de KAMURA que prohíben cobrar por copias, descargas o versiones derivadas y exigen atribución visible a SoldKratosX.
-- Las redistribuciones deben incluir `LICENSE` y `KAMURA-ADDITIONAL-TERMS.md`.
+- Static source inspection and patch consistency checks completed.
+- Not compiled or runtime-tested on an HP Prime emulator or physical calculator in this turn. Physical confirmation of the space-key event remains required.
+- The reported Operation Free rejection is not claimed fixed by this navigation-only patch. The supplied source already preserves `x` in `PME_FREE_NORMALIZE`; the rejection occurs in the combined `PME16_PARSE_CHECK` / `PME_FREE_VALIDATE_INPUT` gate and needs a reproducible exact input plus on-device confirmation before a safe parser change is made.

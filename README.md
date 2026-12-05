@@ -1,6 +1,6 @@
 # KAMURA — Field Mathematical Engine
 
-**KAMURA v0.17.2 · Wilds Edition**  
+**KAMURA v0.17.3 · Wilds Edition**  
 Motor matemático para **HP Prime G1**  
 Autor y desarrollo: **SoldKratosX**
 
@@ -10,7 +10,7 @@ Autor y desarrollo: **SoldKratosX**
 
 ## Estado del proyecto
 
-- Versión publicada: `0.17.2`
+- Versión preparada: `0.17.3`
 - Plataforma objetivo: HP Prime G1
 - Equipo de referencia: HP Prime G1, Hardware C
 - Firmware/OS reportado en el equipo de prueba: 2.4.2 / V0.050.640
@@ -32,10 +32,13 @@ Estas pruebas no equivalen a una validación completa de cada función o módulo
 
 ## Archivos
 
-- `source/KAMURA_v0.17.2_WILDS_EDITION.txt` — código fuente PPL de la versión 0.17.2.
+- `source/KAMURA_v0.17.3_WILDS_EDITION_PHYSICAL_FIX.txt` — código fuente PPL de la versión 0.17.3.
 - `assets/KAMURA_PIXEL_ICON_G1_38x38.png` — icono pixel art preparado para la biblioteca de aplicaciones de HP Prime G1.
 - `assets/KAMURA_PIXEL_ICON_PREVIEW_152x152.png` — vista ampliada del icono.
+- `assets/KAMURA_MAGNAMALO_PIXEL_ART_120x60.png` — pixel art integrado en la pantalla de inicio.
+- `assets/KAMURA_MAGNAMALO_FAN_ART.png` — ilustración decorativa original en alta resolución.
 - `screenshots/` — capturas de la interfaz y de las pruebas documentadas.
+- `AUDIT_v0.17.3.md` — alcance de la revisión, correcciones y pruebas pendientes en dispositivo.
 
 ## Instalación
 
@@ -58,3 +61,13 @@ Esta licencia es de uso no comercial y con restricciones adicionales; **KAMURA n
 ## Marcas y afiliación
 
 KAMURA es un proyecto independiente y no está afiliado, patrocinado ni aprobado por HP. “Wilds Edition” describe únicamente la estética de esta edición; no implica afiliación con los titulares de marcas de videojuegos.
+
+## v0.17.3 — Correcciones físicas y decoración
+
+- Se corrige la normalización de la variable `x`: ya no se reemplaza globalmente por el operador de multiplicación.
+- Se normalizan los glifos `×`, `·` y `∙` como multiplicación explícita.
+- La confirmación de vista previa de Operación Libre continúa con la barra espaciadora (GETKEY 49), únicamente en esa pantalla; ESC conserva la cancelación.
+- Se incorpora pixel art decorativo inspirado en Magnamalo en la pantalla de inicio. La ilustración es fan art no oficial y no implica afiliación con Capcom.
+- Se conserva el resto de los motores y menús de la rama 0.17.2.
+
+**Validación:** corrección basada en inspección estática del código fuente. Requiere prueba en HP Prime física para confirmar comportamiento de teclado, CAS y renderizado.
