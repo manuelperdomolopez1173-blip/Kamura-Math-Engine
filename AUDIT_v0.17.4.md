@@ -1,4 +1,4 @@
-# KAMURA v0.17.4 — Audit note
+# KAMURA v0.17.5 — Audit note
 
 ## Applied
 
