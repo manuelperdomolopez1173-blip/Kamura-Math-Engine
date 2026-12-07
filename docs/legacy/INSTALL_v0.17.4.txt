@@ -1,0 +1,9 @@
+KAMURA v0.17.5 — INSTALLATION
+
+1. Import KAMURA_v0.17.5_WILDS_EDITION_SPACE_NAV.txt into HP Connectivity Kit.
+2. Transfer the program to the HP Prime.
+3. Run START().
+4. In a developed procedure, verify SPACE advances and finalizes; ESC exits.
+5. In Operation Free, the preview uses SPACE to continue and ESC to cancel.
+
+Important: this release contains the navigation patch. The reported Operation Free parser rejection is documented but not represented as fixed pending exact reproduction and device validation.

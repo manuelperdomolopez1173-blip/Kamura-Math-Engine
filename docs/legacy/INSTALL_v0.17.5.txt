@@ -1,0 +1,7 @@
+KAMURA v0.17.5 — ESPACIO = ENTER
+
+1. Importa el archivo de source/KAMURA_v0.17.5_WILDS_EDITION_SPACE_ENTER.txt en HP Prime Connectivity Kit o transfiérelo a la calculadora.
+2. Ejecuta KAMURA().
+3. En las pantallas que esperan confirmación, ESPACIO funciona como ENTER; ESC conserva su función de cancelar/salir.
+
+Nota: el mapeo se aplica a las lecturas de teclado del programa (WAIT/GETKEY), incluido el editor de expresiones. No modifica los cuadros de diálogo nativos del sistema operativo de la calculadora.

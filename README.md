@@ -1,110 +1,76 @@
-# KAMURA Math Engine — 19.4.16
+# KAMURA Math Engine — 20.0 “The End’s Journey”
 
-**Motor matemático para HP Prime G1**  
-**Autor original:** SoldKratosX  
-**Versión incluida:** `v0.19.4.16`  
-**Identidad visual:** Wilds Edition
+**Objetivo principal:** HP Prime G1 (PPL + CAS integrado).  
+**Estado:** candidato de cierre; la validación física de la versión 20.0 sigue pendiente.  
+**Autor original del proyecto:** **SoldKratosX**.
 
 ![Icono pixel art de KAMURA](assets/KAMURA_PIXEL_ICON_PREVIEW_152x152.png)
 
-KAMURA es un motor matemático independiente escrito en PPL para HP Prime. Esta publicación reúne la fuente completa de la versión 19.4.16, recursos gráficos, documentación de instalación y una batería de pruebas manuales organizada siguiendo los menús reales del programa.
+KAMURA es un motor matemático independiente para HP Prime. La versión 20.0 conserva el núcleo de la 19.4.16 y suma correcciones puntuales, herramientas de edición y utilidades de presentación. El objetivo de esta entrega es cerrar la experiencia sin reemplazar los motores heredados que ya estaban funcionando.
 
-> **Aviso de validación:** en una HP Prime G1 física, el autodiagnóstico integrado de KAMURA 19.4.16 reportó **34/34 pruebas de consistencia simbólica, 0 pruebas no aprobadas y 4/4 comprobaciones de disponibilidad CAS**. Este resultado corresponde a la batería interna del programa. Los **194 casos del libro** son una batería manual ampliada que debe ejecutarse para revisar individualmente menús, submenús y funciones; no se afirma que ya estén todos ejecutados.
+> **Importante sobre el estado:** en la HP Prime G1 del usuario se reportó el autodiagnóstico de KAMURA 19.4.16 con 34/34 pruebas simbólicas y 4/4 indicadores de disponibilidad CAS. Ese resultado pertenece a la 19.4.16. La fuente 20.0 ha pasado una revisión estática local, pero todavía debe compilarse y probarse físicamente en la G1. Los 210 casos del libro son una batería pendiente de ejecución; no se presentan como 210 pruebas aprobadas.
 
 ## Menú principal
 
-La pantalla principal utiliza tres opciones:
+- **Botón A — Motores matemáticos:** Aritmética, Álgebra, Cálculo, Geometría, Álgebra lineal, Estadística, Avanzado, Gráficas, Operación libre, Motores universitarios y Herramientas KAMURA.
+- **Botón B — Acerca de KAMURA:** identificación de la edición y aviso de gratuidad. La historia y los créditos completos están en esta documentación del repositorio.
+- **Botón C — Salir:** termina KAMURA y devuelve el control a la calculadora.
 
-- **Botón A — Motores matemáticos**
-- **Botón B — Acerca de KAMURA**
-- **Botón C — Salir**
+## Cambios principales de 20.0
 
-Dentro de Motores matemáticos están las áreas:
+- Se conserva el evaluador heredado `PME_FREE_EVAL()` y el autodiagnóstico `K19_SELFTEST()` de la base 19.4.16.
+- Ajustes de los casos reportados de límites, derivadas, integrales y presentación algebraica.
+- Ruta conservadora de L’Hôpital para cocientes polinómicos de hasta grado 2 en la variable `x`; no pretende resolver todos los límites posibles.
+- Mejoras de instrucciones para matrices 4×4: captura de 16 valores por matriz, orden por filas, captura separada del escalar.
+- **F5 Más:** variables, funciones trigonométricas, logaritmos/raíces, álgebra/CAS, sumatorias, constantes/símbolos, operadores, borrar expresión e historial.
+- Catálogo F5 de constantes/símbolos: `e`, `pi`, `i`, `euler_gamma`, `infinity`, `tau` como `2*pi`, `phi` como `(1+sqrt(5))/2`, radicales frecuentes y `k`.
+- **SHIFT + SIN/COS/TAN:** inserción de `asin()`, `acos()` y `atan()` en el editor de Operación Libre.
+- Herramientas KAMURA: presentación exacta/decimal (2–12 cifras), historial reciente, detección de variables de una letra y comparación simbólica CAS.
+- La pantalla About se mantiene compacta; el historial del proyecto y la atribución detallada se conservan aquí, no en la pantalla de la calculadora.
 
-1. Aritmética
-2. Álgebra
-3. Cálculo
-4. Geometría
-5. Álgebra lineal
-6. Estadística
-7. Avanzado
-8. Gráficas
-9. Operación libre
-10. Motores universitarios
+## Alcance y límites conocidos
 
-Los motores universitarios reúnen álgebra simbólica, cálculo diferencial, cálculo integral, cálculo multivariable y autodiagnóstico CAS. Los menús de geometría incluyen conversiones de unidades; álgebra lineal incluye operaciones 2×2, vectores 2D, matrices 4×4 y sistemas 4×4; Operación libre cuenta con plantillas, variables y herramientas de edición.
-
-## Validación en HP Prime G1
-
-**Resultado reportado del autodiagnóstico de la versión incluida:**
-
-| Indicador | Resultado |
-|---|---:|
-| Consistencia simbólica | **34 / 34** |
-| Pruebas no aprobadas | **0** |
-| Disponibilidad CAS extendida | **4 / 4** |
-
-El indicador CAS mide la disponibilidad detectada por el programa para las funciones extendidas que consulta. No sustituye la prueba de todos los argumentos, dominios y formatos de salida de cada operación.
-
-Para completar la validación funcional se incluye:
-
-- `docs/KAMURA_19.4.16_LIBRO_DE_EJERCICIOS_Y_PRUEBAS.pdf` — versión lista para imprimir.
-- `docs/KAMURA_19.4.16_LIBRO_DE_EJERCICIOS_Y_PRUEBAS.docx` — versión editable.
-- `tests/MATRIZ_DE_PRUEBAS_v0.19.4.16.csv` — matriz tabular de los mismos **194 casos en 20 secciones**.
-
-Cada caso identifica ruta de navegación, entrada, resultado esperado y criterio de comprobación. Registra el resultado observado y marca pasa, falla o repetir. En resultados aproximados, aplica la tolerancia indicada en el libro.
+- **Plataforma:** prioridad HP Prime G1. No se declara compatibilidad validada con G2 ni con todos los firmwares.
+- **Teclado:** las asignaciones de SHIFT requieren comprobarse en el teclado físico y el firmware de destino.
+- **Historial:** memoria de operaciones recientes de la sesión/programa; no se promete persistencia tras reiniciar la calculadora.
+- **Detección de variables:** identifica símbolos libres de una letra, reservando `e` y `i` como constantes.
+- **Comparación de expresiones:** confirmación simbólica por CAS; deben conservarse las restricciones del dominio original.
+- **Precisión decimal:** es una forma de presentación, no un cambio en la precisión interna del CAS; resultados simbólicos se dejan en forma simbólica.
+- **Gráficas, EDO numéricas e integrales aproximadas:** requieren validación de pantalla y tolerancias en dispositivo.
+- **Autodiagnóstico 4/4:** indica disponibilidad detectada de comandos CAS, no certifica todos sus argumentos o resultados.
 
 ## Instalación
 
-Consulta [`INSTALL_v0.19.4.16.md`](INSTALL_v0.19.4.16.md). Resumen:
+Consulta [`docs/INSTALL_v20.0.md`](docs/INSTALL_v20.0.md). El archivo que debe transferirse como programa PPL es:
 
-1. Haz una copia de seguridad de tu HP Prime.
-2. Abre el archivo PPL de `source/` en HP Connectivity Kit o en el flujo de transferencia que utilices.
-3. Transfiere el programa a la calculadora.
-4. Ejecuta `START()` o `KAMURA()`.
-5. Comprueba que aparece el menú principal A/B/C.
-6. Ejecuta el autodiagnóstico CAS y después sigue el libro de 194 pruebas.
+`source/KAMURA_v20.0_THE_ENDS_JOURNEY_HP_PRIME_G1_SOURCE.txt`
 
-La distribución contiene código fuente PPL en formato `.txt`; no incluye un lanzador genérico ni un binario compilado independiente.
+Se recomienda guardar una copia de la 19.4.16 antes de sustituir `Main(PPL)`.
 
-## Estructura del repositorio
+## Pruebas
 
-```text
-Kamura-Math-Engine-main/
-├── README.md
-├── CHANGELOG.md
-├── LICENSE
-├── KAMURA-ADDITIONAL-TERMS.md
-├── INSTALL_v0.19.4.16.md
-├── AUDIT_v0.19.4.16.md
-├── assets/                 # Iconos y arte del proyecto
-├── screenshots/            # Capturas históricas de la rama 0.17.x
-├── source/                 # Fuente actual e historial de versiones
-├── docs/                   # Libro de pruebas en PDF y DOCX
-└── tests/                  # Matriz CSV y guía de cobertura
-```
+- Libro imprimible: [`PDF`](docs/KAMURA_20.0_LIBRO_DE_EJERCICIOS_Y_PRUEBAS.pdf)
+- Libro editable: [`DOCX`](docs/KAMURA_20.0_LIBRO_DE_EJERCICIOS_Y_PRUEBAS.docx)
+- Matriz de casos: [`CSV — 210 casos`](tests/MATRIZ_DE_PRUEBAS_210_CASOS.csv)
+- Procedimiento y registro: [`tests/README.md`](tests/README.md)
 
-Las capturas existentes en `screenshots/` proceden de la rama 0.17.5 y se conservan como material histórico; no deben interpretarse como capturas de la interfaz 19.4.16.
+El libro contiene **210 casos en 21 apartados de prueba**. Ejecutarlos todos en la HP Prime G1 es el paso pendiente para cerrar la validación funcional de la versión 20.0.
 
-## Historial de versiones
+## Historia y atribución
 
-La carpeta `source/` conserva archivos de la rama 0.17.x como historial de desarrollo. La fuente vigente de este paquete es:
+Consulta [`docs/PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md). KAMURA evolucionó de PRIME MATH ENGINE (PME) al nombre KAMURA. Se conserva el crédito al autor original **SoldKratosX** conforme a la licencia y las condiciones adicionales.
 
-`source/KAMURA_v0.19.4.16_HP_PRIME_G1_SOURCE.txt`
+## Licencia y uso gratuito
 
-Consulta [`CHANGELOG.md`](CHANGELOG.md) y [`AUDIT_v0.19.4.16.md`](AUDIT_v0.19.4.16.md) para el estado de esta publicación.
+Este repositorio incluye el texto original de **PolyForm Noncommercial License 1.0.0** (`LICENSE`) y las **Condiciones adicionales de KAMURA** (`KAMURA-ADDITIONAL-TERMS.md`). Ambos documentos aplican conjuntamente.
 
-## Licencia, gratuidad y atribución
+- KAMURA y sus versiones modificadas deben ofrecerse gratuitamente; no se permite cobrar por descarga, acceso, copia, distribución ni reventa.
+- La atribución visible a **SoldKratosX** y el aviso obligatorio deben conservarse.
+- Las versiones derivadas deben identificar sus cambios y no presentarse como versiones oficiales respaldadas por el autor.
+- **No se presenta como software de código abierto según la definición OSI**; la licencia es no comercial y contiene condiciones adicionales.
 
-KAMURA se distribuye bajo **PolyForm Noncommercial License 1.0.0** junto con las **Condiciones adicionales de KAMURA**. Deben leerse y cumplirse ambos documentos: [`LICENSE`](LICENSE) y [`KAMURA-ADDITIONAL-TERMS.md`](KAMURA-ADDITIONAL-TERMS.md).
+Aviso requerido: `Required Notice: Copyright (c) 2026 SoldKratosX — KAMURA Math Engine.`
 
-- La descarga, copia y redistribución deben ofrecerse gratuitamente; no se permite cobrar ni revender KAMURA o versiones derivadas.
-- Toda redistribución debe conservar los avisos y dar crédito visible a **SoldKratosX** como autor original.
-- Las versiones derivadas deben identificar sus cambios y mantenedores y no presentarse como versiones oficiales.
-- La licencia es no comercial con condiciones adicionales; **KAMURA no se presenta como software de código abierto según la definición OSI**.
+## Marcas y materiales de terceros
 
-Aviso obligatorio: `Required Notice: Copyright (c) 2026 SoldKratosX — KAMURA Math Engine.`
-
-## Marcas y afiliación
-
-KAMURA es un proyecto independiente y no está afiliado, patrocinado ni aprobado por HP. El arte de Magnamalo incluido en `assets/` es material fan art/no oficial y no implica afiliación ni respaldo de Capcom o de titulares de marcas de videojuegos.
+KAMURA es independiente y no está afiliado, patrocinado ni aprobado por HP. El material visual inspirado en Magnamalo es fan art no oficial; no implica afiliación con Capcom ni concede derechos sobre sus marcas o personajes.

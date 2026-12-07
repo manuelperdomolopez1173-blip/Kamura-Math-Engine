@@ -1,39 +1,44 @@
-# Changelog
+# CHANGELOG — KAMURA Math Engine
 
-## v0.19.4.16 — Integración universitaria y autodiagnóstico
+## 20.0 — The End’s Journey
 
-- Se integra el menú principal de tres opciones: Botón A (Motores matemáticos), Botón B (Acerca de KAMURA) y Botón C (Salir).
-- Se conserva la navegación por las diez áreas principales de motores matemáticos.
-- Se agrupan motores universitarios de álgebra simbólica, cálculo diferencial, cálculo integral y cálculo multivariable, además del autodiagnóstico CAS.
-- El autodiagnóstico reportó 34/34 pruebas de consistencia, 0 no aprobadas y 4/4 funciones CAS extendidas disponibles en una HP Prime G1 física, según resultado compartido por el usuario.
-- Se añade un libro de 194 casos manuales organizados en 20 secciones y una matriz CSV para registrar resultados por menú y submenú.
-- La batería manual amplía el alcance del autodiagnóstico: no se afirma que los 194 casos estén ya ejecutados.
-- Se conserva la licencia, las condiciones adicionales, los recursos gráficos y el historial de fuentes anteriores.
+### Compatibilidad y preservación
+- Se utiliza KAMURA 19.4.16 como base de trabajo.
+- Se conservan sin modificación `PME_FREE_EVAL()` y `K19_SELFTEST()` respecto del archivo base 19.4.16.
+- Se mantiene el menú principal Botón A / Botón B / Botón C.
+- Prioridad de destino: HP Prime G1; G2 queda pendiente de prueba.
 
-## Validación y alcance de la versión 19.4.16
+### Correcciones y mejoras
+- Se ajusta la presentación del límite numérico para distinguir el valor del límite y las muestras a distancia finita.
+- Se refuerza el caso de derivada numérica del polinomio cúbico y su contraste con la derivada analítica.
+- Se normalizan las salidas simbólicas de derivadas sucesivas y se conserva la variable minúscula.
+- Se incorpora la constante `+C` al presentar integrales indefinidas en el desarrollo de Operación Libre.
+- Se añade una ruta conservadora de L’Hôpital para cocientes polinómicos 0/0 de grado <=2 en `x`, con verificación del candidato antes de presentar el desarrollo.
+- Se aclaran los pasos de entrada para matrices 4×4, incluyendo el orden por filas y el tratamiento de escalares.
+- Se distingue logaritmo natural `ln()` de logaritmo decimal `log10()` en el editor de Operación Libre.
+- Se normaliza la presentación de derivación implícita y de la serie de Taylor de `sin(x)/x`.
+- Se aclaran los mensajes para resultados CAS que no tienen verificación independiente.
 
-- Resultado comunicado en el dispositivo de referencia: 34/34 pruebas internas y 4/4 comprobaciones de disponibilidad CAS.
-- La ejecución individual de las 194 pruebas manuales queda como actividad de validación posterior.
-- La forma textual de resultados CAS puede variar por la representación simbólica; comprobar equivalencia, dominios y restricciones cuando el caso lo indique.
+### Editor y herramientas
+- F5 Más incorpora el submenú “Constantes y símbolos”, con constantes matemáticas y operadores.
+- F5 incluye el acceso a historial y el borrado completo de la expresión.
+- SHIFT + SIN/COS/TAN inserta `asin()`, `acos()` y `atan()` en el editor de Operación Libre.
+- Se añade selector de presentación exacta/decimal.
+- Se añade historial reciente de operaciones.
+- Se añade detección de variables simbólicas de una letra, reservando `e` e `i`.
+- Se añade comparación de expresiones por simplificación CAS, con advertencia para revisar dominios.
 
----
+### Documentación y pruebas
+- Se prepara un libro con 210 casos organizados en 21 apartados de prueba.
+- Se incluye matriz CSV para registrar resultados y observaciones.
+- La historia del proyecto, créditos y compatibilidad se mantienen en el repositorio GitHub, no en la pantalla About de la calculadora.
 
+### Estado de validación
+- Revisión estática local: sin procedimientos duplicados; declaraciones `LOCAL` dentro del límite observado; llamadas `PME_SHOW_STEP` con aridad esperada; delimitadores balanceados.
+- No se ha compilado físicamente esta fuente en una HP Prime G1 en este entorno.
+- El resultado 34/34 y 4/4 informado por el usuario pertenece a la versión 19.4.16 y no certifica automáticamente la 20.0.
+- Los 210 casos siguen pendientes de ejecución en hardware.
 
-## v0.17.5 — Wilds Edition / Space Navigation
+## Historial anterior
 
-- Changed the shared developed-procedure screen (`PME_SHOW_STEP`) from `OK/ENTER` to `ESPACIO` for both advancing and finishing a procedure.
-- Bound the space-key action locally to `PME_SHOW_STEP` only; ESC continues to exit the procedure.
-- Drains pending key events before waiting, preventing the key used to open a procedure from accidentally advancing its first step.
-- Kept the existing Operation Free preview's space-to-continue behavior local to that preview screen.
-- Preserved the existing Magnamalo pixel-art splash, mathematical modules, and calculation routes.
-
-## Validation status
-
-- Static source inspection and patch consistency checks completed.
-- Not compiled or runtime-tested on an HP Prime emulator or physical calculator in this turn. Physical confirmation of the space-key event remains required.
-- The reported Operation Free rejection is not claimed fixed by this navigation-only patch. The supplied source already preserves `x` in `PME_FREE_NORMALIZE`; the rejection occurs in the combined `PME16_PARSE_CHECK` / `PME_FREE_VALIDATE_INPUT` gate and needs a reproducible exact input plus on-device confirmation before a safe parser change is made.
-
-## v0.17.5
-- Normalización global de la barra espaciadora a ENTER en las rutinas de teclado (WAIT y GETKEY).
-- ESC conserva la salida/cancelación.
-- El editor de expresiones también recibe ESPACIO como ENTER/confirmar.
+Las notas de auditoría y los instaladores de 0.17.3–0.17.5 se conservan en `docs/legacy/`. Las fuentes anteriores se conservan en `source/` para trazabilidad.
